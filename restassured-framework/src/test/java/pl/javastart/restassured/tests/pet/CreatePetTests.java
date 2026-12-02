@@ -4,16 +4,11 @@ import org.assertj.core.api.Assertions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 import pl.javastart.restassured.main.pojo.ApiResponse;
-import pl.javastart.restassured.main.pojo.pet.Category;
 import pl.javastart.restassured.main.pojo.pet.Pet;
-import pl.javastart.restassured.main.pojo.pet.Tag;
 import pl.javastart.restassured.main.test.data.PetTestDataGenerator;
 import pl.javastart.restassured.tests.testbases.SuiteTestBase;
 
-import java.util.Collections;
-
 import static io.restassured.RestAssured.given;
-import static org.testng.Assert.assertEquals;
 
 public class CreatePetTests extends SuiteTestBase {
 
