@@ -1,7 +1,5 @@
 package pl.javastart.restassured.main.test.data.pet;
 
-import java.util.Random;
-
 public enum PetsCategory {
 
     DOGS(1, "dogs"),

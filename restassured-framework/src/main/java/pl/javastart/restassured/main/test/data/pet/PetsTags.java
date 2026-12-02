@@ -1,7 +1,5 @@
 package pl.javastart.restassured.main.test.data.pet;
 
-import java.util.Random;
-
 public enum PetsTags {
     YOUNG_PET(1, "young-pet"),
     ADULT_PET(2, "adult-pet");

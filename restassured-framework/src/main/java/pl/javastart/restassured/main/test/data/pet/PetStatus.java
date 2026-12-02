@@ -1,7 +1,5 @@
 package pl.javastart.restassured.main.test.data.pet;
 
-import java.util.Random;
-
 public enum PetStatus {
     AVAILABLE("available"),
     PENDING("pending"),
