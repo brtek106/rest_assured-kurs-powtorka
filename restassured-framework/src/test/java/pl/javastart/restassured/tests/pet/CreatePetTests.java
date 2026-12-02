@@ -1,5 +1,6 @@
 package pl.javastart.restassured.tests.pet;
 
+import org.assertj.core.api.Assertions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 import pl.javastart.restassured.main.pojo.ApiResponse;
@@ -27,8 +28,8 @@ public class CreatePetTests extends SuiteTestBase {
                 .when().post("pet")
                 .then().statusCode(200).extract().as(Pet.class);
 
-        assertEquals(actualPet.getId(), pet.getId(), "Pet id");
-        assertEquals(actualPet.getName(), pet.getName(), "Pet name");
+        pet.setName("Diego");
+        Assertions.assertThat(actualPet).describedAs("Sent Pet was different than received by API").usingRecursiveComparison().isEqualTo(pet);
     }
 
     @AfterMethod
@@ -38,8 +39,11 @@ public class CreatePetTests extends SuiteTestBase {
                 .then().statusCode(200)
                 .extract().as(ApiResponse.class);
 
-        assertEquals(apiResponse.getCode(), Integer.valueOf(200), "Code");
-        assertEquals(apiResponse.getType(), "unknown", "Type");
-        assertEquals(apiResponse.getMessage(), actualPet.getId().toString(), "Pet name");
+        ApiResponse expectedApiResponse = new ApiResponse();
+        expectedApiResponse.setCode(200);
+        expectedApiResponse.setMessage(actualPet.getId().toString());
+        expectedApiResponse.setType("unknown");
+
+        Assertions.assertThat(apiResponse).describedAs("API Response from system was not as expected").usingRecursiveComparison().isEqualTo(expectedApiResponse);
     }
 }
