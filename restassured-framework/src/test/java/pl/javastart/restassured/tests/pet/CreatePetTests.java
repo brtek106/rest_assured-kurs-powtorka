@@ -1,23 +1,25 @@
 package pl.javastart.restassured.tests.pet;
 
+import io.qameta.allure.*;
 import org.apache.http.HttpStatus;
 import org.assertj.core.api.Assertions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 import pl.javastart.restassured.main.pojo.ApiResponse;
 import pl.javastart.restassured.main.pojo.pet.Pet;
-import pl.javastart.restassured.main.request.configuration.RequestConfigurationBuilder;
 import pl.javastart.restassured.main.rop.CreatePetEndpoint;
 import pl.javastart.restassured.main.rop.DeletePetEndpoint;
 import pl.javastart.restassured.main.test.data.PetTestDataGenerator;
 import pl.javastart.restassured.tests.testbases.SuiteTestBase;
 
-import static io.restassured.RestAssured.given;
-
 public class CreatePetTests extends SuiteTestBase {
 
     private Pet actualPet;
 
+    @Issue("DEFECT-1")
+    @TmsLink("ID-1")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("The goal of this test is to create pet and check if returned Pet object is the same")
     @Test
     public void givenPetWhenPostPetThenPetIsCreatedTest() {
 
