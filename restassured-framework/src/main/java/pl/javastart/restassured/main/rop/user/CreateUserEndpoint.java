@@ -1,28 +1,31 @@
-package pl.javastart.restassured.main.rop;
+package pl.javastart.restassured.main.rop.user;
 
 import io.qameta.allure.Step;
 import org.apache.http.HttpStatus;
 import pl.javastart.restassured.main.pojo.ApiResponse;
+import pl.javastart.restassured.main.pojo.user.User;
 import pl.javastart.restassured.main.request.configuration.RequestConfigurationBuilder;
+import pl.javastart.restassured.main.rop.BaseEndpoint;
 
 import java.lang.reflect.Type;
 
 import static io.restassured.RestAssured.given;
 
-public class DeletePetEndpoint extends BaseEndpoint<DeletePetEndpoint, ApiResponse> {
+public class CreateUserEndpoint extends BaseEndpoint<CreateUserEndpoint, ApiResponse> {
 
-    private Integer petId;
+    private User user;
 
     @Override
     protected Type getModelType() {
         return ApiResponse.class;
     }
 
-    @Step("Delete Pet")
+    @Step("Create user")
     @Override
-    public DeletePetEndpoint sendRequest() {
+    public CreateUserEndpoint sendRequest() {
         response = given().spec(RequestConfigurationBuilder.getDefaultRequestSpecification())
-                .when().delete("pet/{petId}", petId);
+                .body(user)
+                .when().post("user");
         return this;
     }
 
@@ -31,8 +34,8 @@ public class DeletePetEndpoint extends BaseEndpoint<DeletePetEndpoint, ApiRespon
         return HttpStatus.SC_OK;
     }
 
-    public DeletePetEndpoint setPetId(Integer petId) {
-        this.petId = petId;
+    public CreateUserEndpoint setUser(User user) {
+        this.user = user;
         return this;
     }
 }

@@ -1,15 +1,17 @@
-package pl.javastart.restassured.main.rop;
+package pl.javastart.restassured.main.rop.pet;
 
 import io.qameta.allure.Step;
 import org.apache.http.HttpStatus;
+import pl.javastart.restassured.main.pojo.ApiResponse;
 import pl.javastart.restassured.main.pojo.pet.Pet;
 import pl.javastart.restassured.main.request.configuration.RequestConfigurationBuilder;
+import pl.javastart.restassured.main.rop.BaseEndpoint;
 
 import java.lang.reflect.Type;
 
 import static io.restassured.RestAssured.given;
 
-public class CreatePetEndpoint extends BaseEndpoint<CreatePetEndpoint, Pet> {
+public class UpdatePetEndpoint extends BaseEndpoint<UpdatePetEndpoint, Pet> {
 
     private Pet pet;
 
@@ -18,11 +20,11 @@ public class CreatePetEndpoint extends BaseEndpoint<CreatePetEndpoint, Pet> {
         return Pet.class;
     }
 
-    @Step("Create Pet")
+    @Step("Update Pet")
     @Override
-    public CreatePetEndpoint sendRequest() {
+    public UpdatePetEndpoint sendRequest() {
         response = given().spec(RequestConfigurationBuilder.getDefaultRequestSpecification()).body(pet)
-                .when().post("pet");
+                .when().put("pet");
         return this;
     }
 
@@ -31,7 +33,7 @@ public class CreatePetEndpoint extends BaseEndpoint<CreatePetEndpoint, Pet> {
         return HttpStatus.SC_OK;
     }
 
-    public CreatePetEndpoint setPet(Pet pet) {
+    public UpdatePetEndpoint setPet(Pet pet) {
         this.pet = pet;
         return this;
     }
