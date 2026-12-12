@@ -1,20 +1,14 @@
 package pl.javastart.restassured.tests.pet;
 
 import io.qameta.allure.*;
-import org.apache.http.HttpStatus;
 import org.assertj.core.api.Assertions;
-import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
-import pl.javastart.restassured.main.pojo.ApiResponse;
 import pl.javastart.restassured.main.pojo.pet.Pet;
 import pl.javastart.restassured.main.rop.pet.CreatePetEndpoint;
-import pl.javastart.restassured.main.rop.pet.DeletePetEndpoint;
 import pl.javastart.restassured.main.test.data.PetTestDataGenerator;
-import pl.javastart.restassured.tests.testbases.SuiteTestBase;
+import pl.javastart.restassured.tests.testbases.PetTestBase;
 
-public class CreatePetTests extends SuiteTestBase {
-
-    private Pet actualPet;
+public class CreatePetTests extends PetTestBase {
 
     @Issue("DEFECT-1")
     @TmsLink("ID-1")
@@ -22,23 +16,11 @@ public class CreatePetTests extends SuiteTestBase {
     @Description("The goal of this test is to create pet and check if returned Pet object is the same")
     @Test
     public void givenPetWhenPostPetThenPetIsCreatedTest() {
-
         Pet pet = new PetTestDataGenerator().generatePet();
 
-        actualPet = new CreatePetEndpoint().setPet(pet).sendRequest().assertRequestSuccess().getResponseModel();
+        Pet actualPet = new CreatePetEndpoint().setPet(pet).sendRequest().assertRequestSuccess().getResponseModel();
 
+        petIdToDelete = actualPet.getId();
         Assertions.assertThat(actualPet).describedAs("Sent Pet was different than received by API").usingRecursiveComparison().isEqualTo(pet);
-    }
-
-    @AfterMethod
-    public void cleanUpAfterTest() {
-        ApiResponse apiResponse = new DeletePetEndpoint().setPetId(actualPet.getId()).sendRequest().assertRequestSuccess().getResponseModel();
-
-        ApiResponse expectedApiResponse = new ApiResponse();
-        expectedApiResponse.setCode(HttpStatus.SC_OK);
-        expectedApiResponse.setMessage(actualPet.getId().toString());
-        expectedApiResponse.setType("unknown");
-
-        Assertions.assertThat(apiResponse).describedAs("API Response from system was not as expected").usingRecursiveComparison().isEqualTo(expectedApiResponse);
     }
 }

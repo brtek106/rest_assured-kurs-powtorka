@@ -9,7 +9,6 @@ import org.testng.annotations.BeforeSuite;
 import pl.javastart.restassured.main.properties.EnvironmentConfig;
 
 public class SuiteTestBase {
-
     @BeforeSuite
     public void setupConfiguration() {
         EnvironmentConfig environmentConfig = ConfigFactory.create(EnvironmentConfig.class);

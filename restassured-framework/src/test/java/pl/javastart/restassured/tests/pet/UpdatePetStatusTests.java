@@ -4,20 +4,19 @@ import io.qameta.allure.Description;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.TmsLink;
-import org.apache.http.HttpStatus;
 import org.assertj.core.api.Assertions;
-import org.testng.annotations.*;
-import pl.javastart.restassured.main.pojo.ApiResponse;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
 import pl.javastart.restassured.main.pojo.pet.Pet;
 import pl.javastart.restassured.main.rop.pet.CreatePetEndpoint;
-import pl.javastart.restassured.main.rop.pet.DeletePetEndpoint;
 import pl.javastart.restassured.main.rop.pet.GetPetEndpoint;
 import pl.javastart.restassured.main.rop.pet.UpdatePetNameStatusEndpoint;
 import pl.javastart.restassured.main.test.data.PetTestDataGenerator;
 import pl.javastart.restassured.main.test.data.pet.PetStatus;
-import pl.javastart.restassured.tests.testbases.SuiteTestBase;
+import pl.javastart.restassured.tests.testbases.PetTestBase;
 
-public class UpdatePetStatusTests extends SuiteTestBase {
+public class UpdatePetStatusTests extends PetTestBase {
 
     private Pet petBeforeUpdate;
 
@@ -25,6 +24,7 @@ public class UpdatePetStatusTests extends SuiteTestBase {
     public void beforeTest() {
         Pet pet = new PetTestDataGenerator().generatePet();
         petBeforeUpdate = new CreatePetEndpoint().setPet(pet).sendRequest().assertRequestSuccess().getResponseModel();
+        petIdToDelete = petBeforeUpdate.getId();
     }
 
     @TmsLink("ID-6")
@@ -37,18 +37,6 @@ public class UpdatePetStatusTests extends SuiteTestBase {
         Pet petAfterUpdate = new GetPetEndpoint().setPetId(petBeforeUpdate.getId()).sendRequest().assertRequestSuccess().getResponseModel();
 
         Assertions.assertThat(petAfterUpdate.getStatus()).describedAs("Pet Status").isEqualTo(petStatus.getStatus());
-    }
-
-    @AfterMethod
-    public void cleanUpAfterTest() {
-        ApiResponse apiResponse = new DeletePetEndpoint().setPetId(petBeforeUpdate.getId()).sendRequest().assertRequestSuccess().getResponseModel();
-
-        ApiResponse expectedApiResponse = new ApiResponse();
-        expectedApiResponse.setCode(HttpStatus.SC_OK);
-        expectedApiResponse.setMessage(petBeforeUpdate.getId().toString());
-        expectedApiResponse.setType("unknown");
-
-        Assertions.assertThat(apiResponse).describedAs("API Response from system was not as expected").usingRecursiveComparison().isEqualTo(expectedApiResponse);
     }
 
     @DataProvider
